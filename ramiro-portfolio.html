@@ -1,0 +1,1133 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ramiro Pollán Ponce de León</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Crimson+Pro:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0e1a2b;
+    --navy-mid: #162236;
+    --navy-light: #1f3350;
+    --gold: #c8993f;
+    --gold-light: #e2b86a;
+    --cream: #f5f0e8;
+    --cream-dark: #e0d8c8;
+    --text-primary: #f5f0e8;
+    --text-secondary: #a8bcd0;
+    --text-muted: #6a8099;
+    --border: rgba(200,153,63,0.2);
+    --border-soft: rgba(200,153,63,0.08);
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Crimson Pro', Georgia, serif;
+    background: var(--navy);
+    color: var(--text-primary);
+    font-size: 18px;
+    line-height: 1.75;
+    overflow-x: hidden;
+  }
+  ::selection { background: var(--gold); color: var(--navy); }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.4rem 3rem;
+    background: rgba(14, 26, 43, 0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border-soft);
+    transition: all 0.3s ease;
+  }
+  nav.scrolled {
+    padding: 1rem 3rem;
+    border-bottom-color: var(--border);
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.05rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--gold);
+    text-decoration: none;
+  }
+  .nav-links {
+    display: flex; gap: 2.5rem; list-style: none;
+  }
+  .nav-links a {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--gold-light); }
+  .nav-cta {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--navy);
+    background: var(--gold);
+    padding: 0.55rem 1.4rem;
+    border: none; cursor: pointer;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .nav-cta:hover { background: var(--gold-light); transform: translateY(-1px); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column;
+    justify-content: flex-end; padding: 0 3rem 5rem;
+    position: relative; overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0; z-index: 0;
+    background: radial-gradient(ellipse at 70% 40%, rgba(200,153,63,0.07) 0%, transparent 60%),
+                radial-gradient(ellipse at 10% 80%, rgba(24,58,100,0.6) 0%, transparent 50%);
+  }
+  .hero-grid {
+    position: absolute; inset: 0; z-index: 0; opacity: 0.04;
+    background-image: linear-gradient(var(--cream) 1px, transparent 1px),
+                      linear-gradient(90deg, var(--cream) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+  .hero-badge {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.8rem;
+    position: relative; z-index: 1;
+    display: flex; align-items: center; gap: 1rem;
+  }
+  .hero-badge::before {
+    content: ''; display: block;
+    width: 40px; height: 1px;
+    background: var(--gold);
+  }
+  .hero-name {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3.5rem, 9vw, 8.5rem);
+    font-weight: 700;
+    line-height: 0.95;
+    letter-spacing: -0.02em;
+    color: var(--cream);
+    position: relative; z-index: 1;
+    max-width: 900px;
+  }
+  .hero-name span { color: var(--gold); font-style: italic; }
+  .hero-sub {
+    font-size: 1.15rem;
+    color: var(--text-secondary);
+    max-width: 540px;
+    margin-top: 2rem;
+    font-weight: 300;
+    font-style: italic;
+    position: relative; z-index: 1;
+  }
+  .hero-scroll {
+    position: absolute; right: 3rem; bottom: 3rem; z-index: 1;
+    display: flex; align-items: center; gap: 0.8rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem; letter-spacing: 0.2em;
+    text-transform: uppercase; color: var(--text-muted);
+    writing-mode: vertical-rl;
+    text-orientation: mixed;
+  }
+  .hero-scroll::after {
+    content: ''; display: block;
+    width: 1px; height: 60px;
+    background: linear-gradient(to bottom, var(--gold), transparent);
+  }
+  .hero-marquee {
+    position: absolute; bottom: 0; left: 0; right: 0; z-index: 0;
+    overflow: hidden;
+    border-top: 1px solid var(--border-soft);
+    padding: 0.8rem 0;
+    background: rgba(14, 26, 43, 0.4);
+  }
+  .marquee-track {
+    display: flex; gap: 0; white-space: nowrap;
+    animation: marquee 30s linear infinite;
+  }
+  .marquee-item {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem; letter-spacing: 0.25em;
+    text-transform: uppercase; color: var(--text-muted);
+    padding: 0 2.5rem;
+  }
+  .marquee-item span { color: var(--gold); margin-right: 2.5rem; }
+  @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+  /* SECTIONS */
+  section { padding: 7rem 3rem; }
+  .section-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem; letter-spacing: 0.25em;
+    text-transform: uppercase; color: var(--gold);
+    margin-bottom: 1rem;
+    display: flex; align-items: center; gap: 1rem;
+  }
+  .section-label::after {
+    content: ''; flex: 1; max-width: 60px; height: 1px;
+    background: var(--gold); opacity: 0.5;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.2rem, 5vw, 3.8rem);
+    font-weight: 700; line-height: 1.1;
+    color: var(--cream);
+    margin-bottom: 3rem;
+  }
+  .divider {
+    border: none; border-top: 1px solid var(--border);
+    margin: 0;
+  }
+
+  /* PERFIL */
+  #perfil { background: var(--navy-mid); }
+  .perfil-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: start;
+    max-width: 1100px;
+  }
+  .perfil-text {
+    font-size: 1.1rem;
+    color: var(--text-secondary);
+    font-weight: 300;
+    line-height: 1.9;
+  }
+  .perfil-text strong { color: var(--cream); font-weight: 500; }
+  .perfil-stats {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+  }
+  .stat-card {
+    border: 1px solid var(--border);
+    padding: 1.6rem;
+    position: relative;
+    transition: border-color 0.3s, transform 0.2s;
+  }
+  .stat-card:hover {
+    border-color: var(--gold);
+    transform: translateY(-3px);
+  }
+  .stat-card::before {
+    content: '';
+    position: absolute; top: -1px; left: 0;
+    width: 30px; height: 2px;
+    background: var(--gold);
+  }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.4rem; font-weight: 700;
+    color: var(--gold); line-height: 1;
+    margin-bottom: 0.3rem;
+  }
+  .stat-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem; letter-spacing: 0.15em;
+    text-transform: uppercase; color: var(--text-muted);
+  }
+
+  /* EXPERIENCIA */
+  #experiencia { background: var(--navy); }
+  .exp-grid { max-width: 900px; }
+  .exp-item {
+    display: grid;
+    grid-template-columns: 180px 1fr;
+    gap: 3rem;
+    padding: 3rem 0;
+    border-bottom: 1px solid var(--border-soft);
+    position: relative;
+    transition: all 0.3s;
+  }
+  .exp-item:last-child { border-bottom: none; }
+  .exp-item::before {
+    content: ''; position: absolute;
+    left: 180px; top: 3rem;
+    width: 0; height: calc(100% - 3rem);
+    border-left: 1px solid var(--border);
+    margin-left: -1.5rem;
+  }
+  .exp-date {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem; letter-spacing: 0.12em;
+    color: var(--text-muted); text-transform: uppercase;
+    padding-top: 0.3rem;
+    line-height: 1.5;
+  }
+  .exp-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%; background: var(--gold);
+    position: absolute;
+    left: 180px; top: 3.35rem;
+    margin-left: calc(-1.5rem - 4px);
+    box-shadow: 0 0 0 3px rgba(200,153,63,0.2);
+    transition: box-shadow 0.3s;
+  }
+  .exp-item:hover .exp-dot {
+    box-shadow: 0 0 0 6px rgba(200,153,63,0.15);
+  }
+  .exp-role {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.35rem; font-weight: 700;
+    color: var(--cream); margin-bottom: 0.25rem;
+  }
+  .exp-org {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem; letter-spacing: 0.15em;
+    text-transform: uppercase; color: var(--gold);
+    margin-bottom: 1rem;
+  }
+  .exp-desc {
+    color: var(--text-secondary);
+    font-weight: 300; font-size: 1rem;
+  }
+  .exp-bullets { margin-top: 1rem; padding-left: 0; list-style: none; }
+  .exp-bullets li {
+    position: relative; padding-left: 1.2rem;
+    font-size: 0.95rem; color: var(--text-secondary);
+    margin-bottom: 0.5rem; font-weight: 300;
+  }
+  .exp-bullets li::before {
+    content: '—'; position: absolute; left: 0;
+    color: var(--gold); font-size: 0.8rem;
+  }
+  .present-badge {
+    display: inline-block;
+    background: rgba(200,153,63,0.12);
+    border: 1px solid rgba(200,153,63,0.3);
+    color: var(--gold);
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem; letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 0.2rem 0.6rem;
+    margin-left: 0.5rem;
+    vertical-align: middle;
+  }
+
+  /* APTITUDES */
+  #aptitudes { background: var(--navy-mid); }
+  .apt-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    max-width: 1100px;
+    margin-bottom: 4rem;
+  }
+  .apt-card {
+    border: 1px solid var(--border);
+    padding: 2rem;
+    transition: border-color 0.3s, transform 0.2s, background 0.3s;
+    position: relative; overflow: hidden;
+  }
+  .apt-card::after {
+    content: ''; position: absolute;
+    inset: 0; opacity: 0;
+    background: radial-gradient(ellipse at top left, rgba(200,153,63,0.06), transparent 70%);
+    transition: opacity 0.3s;
+  }
+  .apt-card:hover {
+    border-color: var(--gold);
+    transform: translateY(-4px);
+  }
+  .apt-card:hover::after { opacity: 1; }
+  .apt-icon {
+    font-size: 1.6rem; margin-bottom: 1rem;
+    display: block;
+  }
+  .apt-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem; font-weight: 700;
+    color: var(--cream); margin-bottom: 0.5rem;
+  }
+  .apt-desc {
+    font-size: 0.9rem; color: var(--text-secondary);
+    font-weight: 300; line-height: 1.7;
+  }
+  .cert-section { max-width: 1100px; }
+  .cert-title {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem; letter-spacing: 0.2em;
+    text-transform: uppercase; color: var(--gold);
+    margin-bottom: 1.5rem;
+  }
+  .cert-list {
+    display: flex; flex-wrap: wrap; gap: 1rem; list-style: none;
+  }
+  .cert-item {
+    border: 1px solid var(--border);
+    padding: 0.7rem 1.2rem;
+    font-size: 0.9rem; color: var(--text-secondary);
+    font-weight: 300;
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .cert-item:hover { border-color: var(--gold); color: var(--cream); }
+
+  /* NOTAS — Blog interactivo */
+  #notas { background: var(--navy); }
+  .notas-header {
+    display: flex; justify-content: space-between;
+    align-items: flex-end; margin-bottom: 3rem;
+    max-width: 1100px;
+  }
+  .notas-header .section-title { margin-bottom: 0; }
+  .btn-nueva {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem; letter-spacing: 0.15em;
+    text-transform: uppercase;
+    background: var(--gold); color: var(--navy);
+    border: none; padding: 0.75rem 1.8rem;
+    cursor: pointer; transition: background 0.2s, transform 0.15s;
+    font-weight: 500; white-space: nowrap;
+  }
+  .btn-nueva:hover { background: var(--gold-light); transform: translateY(-2px); }
+
+  /* Modal para nueva nota */
+  .modal-overlay {
+    display: none; position: fixed; inset: 0; z-index: 200;
+    background: rgba(10, 18, 30, 0.88);
+    backdrop-filter: blur(6px);
+    align-items: center; justify-content: center;
+  }
+  .modal-overlay.active { display: flex; }
+  .modal {
+    background: var(--navy-mid);
+    border: 1px solid var(--border);
+    padding: 2.5rem;
+    max-width: 600px; width: 90%;
+    position: relative;
+  }
+  .modal-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem; font-weight: 700;
+    color: var(--cream); margin-bottom: 1.5rem;
+  }
+  .form-group { margin-bottom: 1.2rem; }
+  .form-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem; letter-spacing: 0.18em;
+    text-transform: uppercase; color: var(--text-muted);
+    display: block; margin-bottom: 0.4rem;
+  }
+  .form-input, .form-select, .form-textarea {
+    width: 100%;
+    background: var(--navy);
+    border: 1px solid var(--border);
+    color: var(--text-primary);
+    font-family: 'Crimson Pro', serif;
+    font-size: 1rem;
+    padding: 0.7rem 1rem;
+    transition: border-color 0.2s;
+    outline: none;
+    appearance: none;
+  }
+  .form-input:focus, .form-select:focus, .form-textarea:focus {
+    border-color: var(--gold);
+  }
+  .form-textarea { resize: vertical; min-height: 120px; }
+  .form-select option { background: var(--navy-mid); }
+  .modal-actions { display: flex; gap: 1rem; margin-top: 2rem; }
+  .btn-submit {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem; letter-spacing: 0.15em;
+    text-transform: uppercase;
+    background: var(--gold); color: var(--navy);
+    border: none; padding: 0.75rem 1.8rem;
+    cursor: pointer; font-weight: 500;
+    transition: background 0.2s;
+  }
+  .btn-submit:hover { background: var(--gold-light); }
+  .btn-cancel {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem; letter-spacing: 0.15em;
+    text-transform: uppercase;
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--text-secondary);
+    padding: 0.75rem 1.8rem;
+    cursor: pointer;
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .btn-cancel:hover { border-color: var(--text-secondary); color: var(--cream); }
+
+  /* Cartelera */
+  .notas-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    max-width: 1100px;
+  }
+  .nota-card {
+    border: 1px solid var(--border);
+    padding: 1.8rem;
+    transition: border-color 0.3s, transform 0.2s;
+    cursor: pointer;
+    position: relative;
+  }
+  .nota-card:hover {
+    border-color: var(--gold);
+    transform: translateY(-3px);
+  }
+  .nota-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem; letter-spacing: 0.2em;
+    text-transform: uppercase;
+    padding: 0.25rem 0.7rem;
+    margin-bottom: 1rem; display: inline-block;
+  }
+  .tag-politica { background: rgba(200,153,63,0.12); color: var(--gold); border: 1px solid rgba(200,153,63,0.3); }
+  .tag-cultura { background: rgba(93,202,165,0.1); color: #5dcaa5; border: 1px solid rgba(93,202,165,0.25); }
+  .tag-opinion { background: rgba(175,169,236,0.1); color: #afa9ec; border: 1px solid rgba(175,169,236,0.25); }
+  .tag-institucional { background: rgba(56,138,221,0.1); color: #6eb5f0; border: 1px solid rgba(56,138,221,0.25); }
+  .nota-titulo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem; font-weight: 700;
+    color: var(--cream); margin-bottom: 0.7rem;
+    line-height: 1.35;
+  }
+  .nota-preview {
+    font-size: 0.92rem; color: var(--text-secondary);
+    font-weight: 300; line-height: 1.7;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .nota-footer {
+    margin-top: 1.2rem; padding-top: 1rem;
+    border-top: 1px solid var(--border-soft);
+    font-family: 'DM Mono', monospace;
+    font-size: 0.62rem; letter-spacing: 0.1em;
+    color: var(--text-muted);
+  }
+  .nota-delete {
+    position: absolute; top: 0.8rem; right: 0.8rem;
+    background: none; border: none;
+    color: var(--text-muted); cursor: pointer;
+    font-size: 1rem; opacity: 0;
+    transition: opacity 0.2s, color 0.2s;
+  }
+  .nota-card:hover .nota-delete { opacity: 1; }
+  .nota-delete:hover { color: #e24b4a; }
+  .notas-empty {
+    grid-column: 1 / -1;
+    text-align: center; padding: 5rem 2rem;
+    border: 1px dashed var(--border);
+  }
+  .notas-empty p {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.75rem; letter-spacing: 0.15em;
+    text-transform: uppercase; color: var(--text-muted);
+    margin-top: 0.5rem;
+  }
+
+  /* Nota expandida */
+  .nota-detail {
+    display: none; position: fixed; inset: 0; z-index: 200;
+    background: rgba(10, 18, 30, 0.92);
+    backdrop-filter: blur(6px);
+    align-items: center; justify-content: center;
+    padding: 2rem;
+  }
+  .nota-detail.active { display: flex; }
+  .nota-detail-inner {
+    background: var(--navy-mid);
+    border: 1px solid var(--border);
+    max-width: 720px; width: 100%;
+    max-height: 85vh; overflow-y: auto;
+    padding: 3rem;
+    position: relative;
+  }
+  .nota-detail-inner::-webkit-scrollbar { width: 4px; }
+  .nota-detail-inner::-webkit-scrollbar-track { background: var(--navy); }
+  .nota-detail-inner::-webkit-scrollbar-thumb { background: var(--gold); }
+  .nota-close {
+    position: absolute; top: 1.2rem; right: 1.5rem;
+    background: none; border: none; color: var(--text-muted);
+    font-size: 1.3rem; cursor: pointer; transition: color 0.2s;
+  }
+  .nota-close:hover { color: var(--cream); }
+  .nota-detail-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.9rem; font-weight: 700;
+    color: var(--cream); margin: 1rem 0;
+    line-height: 1.2;
+  }
+  .nota-detail-meta {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem; letter-spacing: 0.12em;
+    color: var(--text-muted); margin-bottom: 2rem;
+  }
+  .nota-detail-body {
+    font-size: 1.05rem; color: var(--text-secondary);
+    font-weight: 300; line-height: 1.85;
+  }
+
+  /* CONTACTO */
+  #contacto { background: var(--navy-mid); }
+  .contacto-inner {
+    max-width: 900px;
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 5rem; align-items: start;
+  }
+  .contacto-text {
+    font-size: 1.05rem; color: var(--text-secondary);
+    font-weight: 300; line-height: 1.85;
+  }
+  .contacto-links { list-style: none; }
+  .contacto-links li {
+    padding: 1.2rem 0;
+    border-bottom: 1px solid var(--border-soft);
+  }
+  .contacto-links li:last-child { border-bottom: none; }
+  .contacto-links a {
+    display: flex; justify-content: space-between; align-items: center;
+    text-decoration: none; transition: color 0.2s;
+  }
+  .contacto-links a:hover { color: var(--gold); }
+  .link-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem; letter-spacing: 0.18em;
+    text-transform: uppercase; color: var(--text-muted);
+    display: block; margin-bottom: 0.2rem;
+  }
+  .link-value {
+    font-size: 0.98rem; color: var(--text-secondary);
+    transition: color 0.2s;
+  }
+  .contacto-links a:hover .link-value { color: var(--gold-light); }
+  .link-arrow { color: var(--gold); font-size: 1rem; }
+
+  /* FOOTER */
+  footer {
+    background: var(--navy);
+    border-top: 1px solid var(--border-soft);
+    padding: 2rem 3rem;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .footer-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 0.9rem; color: var(--text-muted);
+  }
+  .footer-copy {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.62rem; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--text-muted);
+  }
+
+  /* SCROLL REVEAL */
+  .reveal {
+    opacity: 0; transform: translateY(30px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* HAMBURGER */
+  .hamburger {
+    display: none; flex-direction: column; gap: 5px;
+    cursor: pointer; background: none; border: none; padding: 0.3rem;
+  }
+  .hamburger span {
+    display: block; width: 22px; height: 1.5px;
+    background: var(--text-secondary); transition: all 0.3s;
+  }
+
+  @media (max-width: 900px) {
+    nav { padding: 1.2rem 1.5rem; }
+    .nav-links, .nav-cta { display: none; }
+    .hamburger { display: flex; }
+    .hero { padding: 0 1.5rem 4rem; }
+    section { padding: 5rem 1.5rem; }
+    .perfil-grid, .notas-grid, .apt-grid, .contacto-inner { grid-template-columns: 1fr; gap: 2rem; }
+    .exp-item { grid-template-columns: 1fr; gap: 0.5rem; }
+    .exp-item::before, .exp-dot { display: none; }
+    .notas-header { flex-direction: column; align-items: flex-start; gap: 1.5rem; }
+    footer { flex-direction: column; gap: 0.5rem; text-align: center; }
+    .hero-scroll { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#" class="nav-logo">RPP</a>
+  <ul class="nav-links">
+    <li><a href="#perfil">Perfil</a></li>
+    <li><a href="#experiencia">Experiencia</a></li>
+    <li><a href="#aptitudes">Aptitudes</a></li>
+    <li><a href="#notas">Notas</a></li>
+  </ul>
+  <a href="#contacto" class="nav-cta">Contacto</a>
+  <button class="hamburger" id="hamburger" aria-label="Menú">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="inicio">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-badge">Relaciones Institucionales &amp; Corporativas</div>
+  <h1 class="hero-name">
+    Ramiro<br>Pollán<br><span>Ponce de León</span>
+  </h1>
+  <p class="hero-sub">
+    Nexo facilitador entre el sector público y privado.<br>
+    San Isidro · Buenos Aires
+  </p>
+  <div class="hero-scroll">Explorar</div>
+  <div class="hero-marquee">
+    <div class="marquee-track">
+      <span class="marquee-item"><span>✦</span>Senado de la Nación</span>
+      <span class="marquee-item"><span>✦</span>Relaciones Parlamentarias</span>
+      <span class="marquee-item"><span>✦</span>Fundación Bases para el Bien Común</span>
+      <span class="marquee-item"><span>✦</span>Universidad Católica Argentina</span>
+      <span class="marquee-item"><span>✦</span>Ciencias Políticas</span>
+      <span class="marquee-item"><span>✦</span>Gestión Institucional</span>
+      <span class="marquee-item"><span>✦</span>Senado de la Nación</span>
+      <span class="marquee-item"><span>✦</span>Relaciones Parlamentarias</span>
+      <span class="marquee-item"><span>✦</span>Fundación Bases para el Bien Común</span>
+      <span class="marquee-item"><span>✦</span>Universidad Católica Argentina</span>
+      <span class="marquee-item"><span>✦</span>Ciencias Políticas</span>
+      <span class="marquee-item"><span>✦</span>Gestión Institucional</span>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- PERFIL -->
+<section id="perfil">
+  <div class="section-label">01 — Perfil</div>
+  <div class="perfil-grid reveal">
+    <div>
+      <h2 class="section-title">Sobre mí</h2>
+      <p class="perfil-text">
+        Soy un <strong>estratega en Relaciones Institucionales y Corporativas</strong> con una sólida capacidad para actuar como nexo facilitador entre el sector público y privado.
+      </p>
+      <p class="perfil-text" style="margin-top: 1.2rem;">
+        Mi experiencia incluye la <strong>organización de eventos institucionales en el Senado de la Nación</strong> y programas como "Chubut Brilla" y "Corrientes Brilla". Me especializo en la gestión de <strong>alianzas estratégicas</strong> y en la elaboración de informes provinciales integrales, abarcando desde el análisis histórico y constitucional hasta la identificación de sectores estratégicos.
+      </p>
+      <p class="perfil-text" style="margin-top: 1.2rem;">
+        Poseo habilidades interpersonales avanzadas que me permiten generar llegada efectiva ante autoridades gubernamentales y directivos corporativos.
+      </p>
+    </div>
+    <div>
+      <div class="perfil-stats">
+        <div class="stat-card">
+          <div class="stat-num">3+</div>
+          <div class="stat-label">Años de experiencia</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">2</div>
+          <div class="stat-label">Roles simultáneos</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">UCA</div>
+          <div class="stat-label">Ciencias Políticas</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">B1</div>
+          <div class="stat-label">Cambridge English PET</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- EXPERIENCIA -->
+<section id="experiencia">
+  <div class="section-label">02 — Experiencia</div>
+  <h2 class="section-title">Trayectoria profesional</h2>
+  <div class="exp-grid">
+
+    <div class="exp-item reveal">
+      <div class="exp-date">
+        Ago 2024 –<br>Presente
+      </div>
+      <div class="exp-dot"></div>
+      <div>
+        <div class="exp-role">Secretario Legal y Técnico <span class="present-badge">Actual</span></div>
+        <div class="exp-org">Dirección General de Relaciones Parlamentarias — Senado de la Nación</div>
+        <ul class="exp-bullets">
+          <li>Elaboración y actualización diaria de informes legislativos estratégicos para la toma de decisiones institucionales.</li>
+          <li>Gestión integral de agendas ejecutivas y coordinación de reuniones de alto nivel.</li>
+          <li>Planificación estratégica y ejecución de eventos institucionales, incluyendo conferencias, talleres y encuentros de enlace parlamentario.</li>
+          <li>Gestión y seguimiento de proyectos especiales garantizando cumplimiento de objetivos organizacionales.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exp-item reveal">
+      <div class="exp-date">
+        Mar 2025 –<br>Presente
+      </div>
+      <div class="exp-dot"></div>
+      <div>
+        <div class="exp-role">Coordinador Asistente <span class="present-badge">Actual</span></div>
+        <div class="exp-org">Fundación Bases para el Bien Común</div>
+        <ul class="exp-bullets">
+          <li>Soporte estratégico en procesos de selección de personal, coordinando entrevistas y colaborando en evaluación técnica de candidatos.</li>
+          <li>Liderazgo en planificación y ejecución de eventos corporativos para el fortalecimiento de la reputación institucional.</li>
+          <li>Coordinación de relaciones institucionales mediante la organización de reuniones clave y gestión de agendas directivas.</li>
+          <li>Optimización de flujos de comunicación interna y externa mediante administración de bases de datos de tareas y plazos.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exp-item reveal">
+      <div class="exp-date">
+        Mar 2023 –<br>Feb 2024
+      </div>
+      <div class="exp-dot"></div>
+      <div>
+        <div class="exp-role">Asistente Administrativo</div>
+        <div class="exp-org">Universal Commerce</div>
+        <ul class="exp-bullets">
+          <li>Gestión y supervisión del área de facturación y procesos administrativos contables.</li>
+          <li>Organización y esquematización de cuentas por cliente, incluyendo elaboración de informes de auditoría y estados financieros.</li>
+          <li>Desarrollo y presentación de informes semanales de gestión para análisis de rendimiento operativo.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exp-item reveal">
+      <div class="exp-date">Voluntariado</div>
+      <div class="exp-dot" style="background: var(--text-muted); box-shadow: none;"></div>
+      <div>
+        <div class="exp-role">Catequista de Confirmación</div>
+        <div class="exp-org">Parroquia Santa Rita</div>
+        <p class="exp-desc">Acompañamiento y formación de jóvenes en el proceso de preparación para el sacramento de la Confirmación.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- APTITUDES -->
+<section id="aptitudes">
+  <div class="section-label">03 — Aptitudes</div>
+  <h2 class="section-title">Competencias</h2>
+  <div class="apt-grid">
+    <div class="apt-card reveal">
+      <span class="apt-icon">⚖️</span>
+      <div class="apt-name">Relaciones Institucionales</div>
+      <div class="apt-desc">Nexo entre sector público y privado. Gestión de alianzas estratégicas y llegada efectiva ante autoridades gubernamentales y directivos corporativos.</div>
+    </div>
+    <div class="apt-card reveal">
+      <span class="apt-icon">📋</span>
+      <div class="apt-name">Gestión Parlamentaria</div>
+      <div class="apt-desc">Elaboración de informes legislativos, coordinación de eventos institucionales y gestión de agendas ejecutivas de alto nivel.</div>
+    </div>
+    <div class="apt-card reveal">
+      <span class="apt-icon">🗺️</span>
+      <div class="apt-name">Análisis Provincial</div>
+      <div class="apt-desc">Elaboración de informes provinciales integrales: análisis histórico, constitucional e identificación de sectores estratégicos económicos y productivos.</div>
+    </div>
+    <div class="apt-card reveal">
+      <span class="apt-icon">🤝</span>
+      <div class="apt-name">Liderazgo y Conducción</div>
+      <div class="apt-desc">Formado en el Programa de Liderazgo y Conducción Política de Bases para el Bien Común. Habilidades interpersonales avanzadas y trabajo colaborativo.</div>
+    </div>
+    <div class="apt-card reveal">
+      <span class="apt-icon">📊</span>
+      <div class="apt-name">Herramientas de Gestión</div>
+      <div class="apt-desc">Manejo intermedio de Excel y Power BI para análisis de datos, informes de auditoría y elaboración de estados financieros.</div>
+    </div>
+    <div class="apt-card reveal">
+      <span class="apt-icon">🌐</span>
+      <div class="apt-name">Idiomas</div>
+      <div class="apt-desc">Español nativo. Inglés nivel B1 certificado por Cambridge (PET). Comunicación efectiva en entornos internacionales.</div>
+    </div>
+  </div>
+
+  <div class="cert-section reveal">
+    <div class="cert-title">Certificaciones</div>
+    <ul class="cert-list">
+      <li class="cert-item">Programa de liderazgo y conducción política — Bases para el Bien Común</li>
+      <li class="cert-item">Curso de herramientas para la construcción partidaria — Gestor Territorial PRO</li>
+      <li class="cert-item">Cambridge PET — English B1</li>
+    </ul>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- NOTAS -->
+<section id="notas">
+  <div class="section-label">04 — Notas</div>
+  <div class="notas-header">
+    <h2 class="section-title">Cartelera</h2>
+    <button class="btn-nueva" id="btnNuevaNota">+ Nueva nota</button>
+  </div>
+  <div class="notas-grid" id="notasGrid">
+    <!-- Cards generadas por JS -->
+  </div>
+</section>
+
+<!-- MODAL NUEVA NOTA -->
+<div class="modal-overlay" id="modalNota">
+  <div class="modal">
+    <h3 class="modal-title">Nueva nota</h3>
+    <div class="form-group">
+      <label class="form-label" for="notaCategoria">Categoría</label>
+      <select class="form-select" id="notaCategoria">
+        <option value="politica">Política nacional</option>
+        <option value="cultura">Cultura</option>
+        <option value="opinion">Opinión</option>
+        <option value="institucional">Institucional</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label class="form-label" for="notaTitulo">Título</label>
+      <input class="form-input" type="text" id="notaTitulo" placeholder="Título de la nota…">
+    </div>
+    <div class="form-group">
+      <label class="form-label" for="notaContenido">Contenido</label>
+      <textarea class="form-textarea" id="notaContenido" placeholder="Escribí tu nota aquí…"></textarea>
+    </div>
+    <div class="modal-actions">
+      <button class="btn-submit" id="btnGuardarNota">Publicar nota</button>
+      <button class="btn-cancel" id="btnCancelarNota">Cancelar</button>
+    </div>
+  </div>
+</div>
+
+<!-- DETAIL NOTA -->
+<div class="nota-detail" id="notaDetail">
+  <div class="nota-detail-inner">
+    <button class="nota-close" id="notaDetailClose">✕</button>
+    <div id="notaDetailTag"></div>
+    <h2 class="nota-detail-title" id="notaDetailTitulo"></h2>
+    <div class="nota-detail-meta" id="notaDetailMeta"></div>
+    <div class="nota-detail-body" id="notaDetailBody"></div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- CONTACTO -->
+<section id="contacto">
+  <div class="section-label">05 — Contacto</div>
+  <div class="contacto-inner">
+    <div class="reveal">
+      <h2 class="section-title">¿Trabajamos juntos?</h2>
+      <p class="contacto-text">
+        Estoy disponible para proyectos de consultoría institucional, gestión de relaciones parlamentarias, organización de eventos y construcción de alianzas estratégicas.
+      </p>
+      <p class="contacto-text" style="margin-top: 1rem;">
+        Con base en San Isidro, Buenos Aires.
+      </p>
+    </div>
+    <div class="reveal">
+      <ul class="contacto-links">
+        <li>
+          <a href="mailto:ramiropollan3231@gmail.com">
+            <div>
+              <span class="link-label">Email</span>
+              <span class="link-value">ramiropollan3231@gmail.com</span>
+            </div>
+            <span class="link-arrow">→</span>
+          </a>
+        </li>
+        <li>
+          <a href="tel:+5491167472831">
+            <div>
+              <span class="link-label">Teléfono</span>
+              <span class="link-value">+54 9 11 6747-2831</span>
+            </div>
+            <span class="link-arrow">→</span>
+          </a>
+        </li>
+        <li>
+          <a href="https://www.linkedin.com/in/ramiro-poll%C3%A1n-ponce-de-le%C3%B3n-626626239" target="_blank" rel="noopener">
+            <div>
+              <span class="link-label">LinkedIn</span>
+              <span class="link-value">ramiro-pollán-ponce-de-león</span>
+            </div>
+            <span class="link-arrow">→</span>
+          </a>
+        </li>
+        <li>
+          <a href="#">
+            <div>
+              <span class="link-label">Ubicación</span>
+              <span class="link-value">Monroe 95, San Isidro, Buenos Aires</span>
+            </div>
+            <span class="link-arrow">→</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span class="footer-name">Ramiro Pollán Ponce de León</span>
+  <span class="footer-copy">© 2025 — San Isidro, Buenos Aires</span>
+</footer>
+
+<script>
+// NAV scroll effect
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+  if (window.scrollY > 50) navbar.classList.add('scrolled');
+  else navbar.classList.remove('scrolled');
+});
+
+// Reveal on scroll
+const reveals = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((e, i) => {
+    if (e.isIntersecting) {
+      setTimeout(() => e.target.classList.add('visible'), i * 80);
+    }
+  });
+}, { threshold: 0.1 });
+reveals.forEach(el => observer.observe(el));
+
+// NOTAS sistema
+const CATS = {
+  politica: { label: 'Política nacional', cls: 'tag-politica' },
+  cultura: { label: 'Cultura', cls: 'tag-cultura' },
+  opinion: { label: 'Opinión', cls: 'tag-opinion' },
+  institucional: { label: 'Institucional', cls: 'tag-institucional' }
+};
+
+let notas = JSON.parse(localStorage.getItem('rpp_notas') || '[]');
+
+// Notas de ejemplo si no hay ninguna
+if (notas.length === 0) {
+  notas = [
+    {
+      id: 1,
+      categoria: 'politica',
+      titulo: 'El federalismo como herramienta de desarrollo territorial',
+      contenido: 'La discusión sobre el modelo de Estado en Argentina tiene en el federalismo uno de sus ejes más relevantes. Pensar en el desarrollo territorial implica comprender las asimetrías históricas entre provincias y la necesidad de construir políticas públicas que reconozcan esas diferencias estructurales. El federalismo bien entendido no es una abstracción constitucional, sino una herramienta concreta para distribuir poder y recursos de manera más equitativa.',
+      fecha: new Date().toLocaleDateString('es-AR', { year: 'numeric', month: 'long', day: 'numeric' })
+    },
+    {
+      id: 2,
+      categoria: 'institucional',
+      titulo: 'Transparencia legislativa y confianza ciudadana',
+      contenido: 'La confianza en las instituciones se construye desde adentro. El trabajo legislativo, cuando es transparente, accesible y comunicado con claridad, genera un vínculo real con la ciudadanía. Los informes, las actas, las versiones taquigráficas son instrumentos técnicos pero también herramientas de legitimidad democrática. Fortalecer la comunicación institucional del Congreso es una forma de fortalecer la democracia misma.',
+      fecha: new Date().toLocaleDateString('es-AR', { year: 'numeric', month: 'long', day: 'numeric' })
+    },
+    {
+      id: 3,
+      categoria: 'cultura',
+      titulo: 'Literatura y política: lecturas que forman dirigentes',
+      contenido: 'La formación política no se agota en los manuales de ciencia política. La literatura, la historia y la filosofía construyen la sensibilidad y el criterio que hacen a un dirigente completo. Borges, Cortázar, Alberdi o Sarmiento no son solo patrimonio literario: son formas de entender la Argentina, su tensión entre tradición y modernidad, entre lo local y lo universal.',
+      fecha: new Date().toLocaleDateString('es-AR', { year: 'numeric', month: 'long', day: 'numeric' })
+    }
+  ];
+  guardarNotas();
+}
+
+function guardarNotas() {
+  localStorage.setItem('rpp_notas', JSON.stringify(notas));
+}
+
+function renderNotas() {
+  const grid = document.getElementById('notasGrid');
+  if (notas.length === 0) {
+    grid.innerHTML = '<div class="notas-empty"><p>Todavía no hay notas publicadas.</p><p>Hacé clic en "+ Nueva nota" para empezar.</p></div>';
+    return;
+  }
+  grid.innerHTML = notas.map(n => `
+    <div class="nota-card" data-id="${n.id}" onclick="abrirNota(${n.id})">
+      <button class="nota-delete" onclick="event.stopPropagation(); eliminarNota(${n.id})" title="Eliminar">✕</button>
+      <span class="nota-tag ${CATS[n.categoria].cls}">${CATS[n.categoria].label}</span>
+      <div class="nota-titulo">${n.titulo}</div>
+      <div class="nota-preview">${n.contenido}</div>
+      <div class="nota-footer">${n.fecha}</div>
+    </div>
+  `).join('');
+}
+
+function abrirNota(id) {
+  const n = notas.find(x => x.id === id);
+  if (!n) return;
+  document.getElementById('notaDetailTag').innerHTML = `<span class="nota-tag ${CATS[n.categoria].cls}">${CATS[n.categoria].label}</span>`;
+  document.getElementById('notaDetailTitulo').textContent = n.titulo;
+  document.getElementById('notaDetailMeta').textContent = n.fecha;
+  document.getElementById('notaDetailBody').textContent = n.contenido;
+  document.getElementById('notaDetail').classList.add('active');
+  document.body.style.overflow = 'hidden';
+}
+
+function eliminarNota(id) {
+  if (!confirm('¿Eliminar esta nota?')) return;
+  notas = notas.filter(n => n.id !== id);
+  guardarNotas(); renderNotas();
+}
+
+document.getElementById('notaDetailClose').onclick = () => {
+  document.getElementById('notaDetail').classList.remove('active');
+  document.body.style.overflow = '';
+};
+document.getElementById('notaDetail').onclick = (e) => {
+  if (e.target === document.getElementById('notaDetail')) {
+    document.getElementById('notaDetail').classList.remove('active');
+    document.body.style.overflow = '';
+  }
+};
+
+// Modal nueva nota
+document.getElementById('btnNuevaNota').onclick = () => {
+  document.getElementById('modalNota').classList.add('active');
+  document.body.style.overflow = 'hidden';
+};
+document.getElementById('btnCancelarNota').onclick = cerrarModal;
+document.getElementById('modalNota').onclick = (e) => {
+  if (e.target === document.getElementById('modalNota')) cerrarModal();
+};
+
+function cerrarModal() {
+  document.getElementById('modalNota').classList.remove('active');
+  document.getElementById('notaTitulo').value = '';
+  document.getElementById('notaContenido').value = '';
+  document.body.style.overflow = '';
+}
+
+document.getElementById('btnGuardarNota').onclick = () => {
+  const titulo = document.getElementById('notaTitulo').value.trim();
+  const contenido = document.getElementById('notaContenido').value.trim();
+  const categoria = document.getElementById('notaCategoria').value;
+  if (!titulo || !contenido) { alert('Por favor completá el título y el contenido.'); return; }
+  const nueva = {
+    id: Date.now(),
+    categoria,
+    titulo,
+    contenido,
+    fecha: new Date().toLocaleDateString('es-AR', { year: 'numeric', month: 'long', day: 'numeric' })
+  };
+  notas.unshift(nueva);
+  guardarNotas(); cerrarModal(); renderNotas();
+};
+
+renderNotas();
+</script>
+</body>
+</html>
